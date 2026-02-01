@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'; // Added useRef
 import { Wallet, PlusCircle, X, LayoutDashboard, History, TrendingUp, TrendingDown } from 'lucide-react';
 import axios from 'axios';
 
-const API_URL = 'https://money-manager-server-16sj.onrender.com';
+const API_URL = 'https://money-manager-server-16sj.onrender.com/api';
 
 function App() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -17,7 +17,7 @@ function App() {
 
   const fetchTransactions = async () => {
     try {
-      const res = await axios.get(API_URL);
+     const res = await axios.get(`${API_URL}/transactions`);
       setTransactions(res.data);
     } catch (err) { console.error("Connection Error:", err); }
   };
@@ -36,7 +36,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post(API_URL, { ...formData, type: activeTab });
+      await axios.post(`${API_URL}/transactions`, { ...formData, type: activeTab });
       setIsModalOpen(false);
       setFormData({ title: '', amount: '', type: activeTab, category: activeTab === 'income' ? 'Salary' : 'Food', division: 'Personal' });
       fetchTransactions();
